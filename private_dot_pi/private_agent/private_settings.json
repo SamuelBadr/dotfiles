@@ -4,16 +4,11 @@
   "defaultThinkingLevel": "high",
   "enabledModels": [
     "claude-bridge/claude-opus-5-5",
-    "openai/gpt-6-luna",
     "aqueduct/glm-5.3-744b-experimental",
     "aqueduct/deepseek-v4-vision-exp-284b",
-    "openai/gpt-6.2-sol",
-    "openai/gpt-6.2-astra",
     "claude-bridge/claude-fable-5-2"
   ],
   "modelThinkingLevels": {
-    "openai/gpt-6-luna": "max",
-    "openai/gpt-6.1-sol": "high",
     "claude-bridge/claude-opus-5-5": "high",
     "claude-bridge/claude-sonnet-5-5": "high",
     "claude-bridge/claude-fable-5-1": "high",
@@ -79,13 +74,13 @@
       },
       "oracle": {
         "inheritGlobalContext": true,
-        "model": "openai/gpt-6.1-sol:xhigh"
+        "model": "claude-bridge/claude-opus-5-5:xhigh"
       },
       "reviewer": {
-        "model": "openai/gpt-6.1-sol:high"
+        "model": "claude-bridge/claude-opus-5-5:high"
       },
       "researcher": {
-        "model": "openai/gpt-6.1-sol:medium"
+        "model": "claude-bridge/claude-opus-5-5:medium"
       },
       "evidence-auditor": {
         "model": "claude-bridge/claude-opus-5-5:high"
