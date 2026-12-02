@@ -124,6 +124,10 @@ source_plugin zsh-autosuggestions && {
   ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=244'
 }
 
+# Atuin: Ctrl-R searches the SQLite history synced via kauch; after autosuggestions so it adds its
+# strategy there. Up arrow keeps the prefix search above.
+command -v atuin >/dev/null 2>&1 && eval "$(atuin init zsh --disable-up-arrow)"
+
 # Syntax highlighting should be loaded after other plugins.
 source_plugin zsh-syntax-highlighting
 
