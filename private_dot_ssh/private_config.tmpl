@@ -29,6 +29,8 @@ KexAlgorithms ^sntrup761x25519-sha512@openssh.com
 Host VSC4 VSC5 VSC4B VSC5B MUSICA MUSICA-LNZ MUSICA-INN github.com
 	UserKnownHostsFile ~/.ssh/known_hosts_verified
 	StrictHostKeyChecking yes
+	# Off by default since OpenSSH 8.5; VSC's 8.0 would append IPs to the file.
+	CheckHostIP no
 
 Host VSC4 VSC5 VSC4B VSC5B
 	Port 27
@@ -95,6 +97,7 @@ Host kauch frank
 Host kauch frank
 	UserKnownHostsFile ~/.ssh/known_hosts_verified
 	StrictHostKeyChecking yes
+	CheckHostIP no
 {{- end }}
 
 Host kauch
