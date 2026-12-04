@@ -16,12 +16,11 @@ unpinned (cluster nodes, MPI). The Mac's key has a passphrase and roams.
 {{ $mac }}
 {{- end }}
 {{- if eq .chezmoi.os "darwin" }}
-ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBDMh4XAAS8w9VJmlTW/f8L+rzLYgwIRQpPdduvAX1u8CylWXumL9wWADhuyT9nFqeRYM8ojxDJQjT0c7sCYdQ/U=
+# Nothing: the Mac accepts no SSH logins (Remote Login is off).
 {{- else if eq $h "kauch01" }}
 {{ $frank }}
 {{ $hclm }}
 ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDD3LEmvnCyyJi0end6+tTga2srWOJRDRfUu6QV1ATtz2NP6VysD3wuwqwLrpeTPP0dd2Ki4zavR1d9LHtNMtPGVWURtG9hNv0dJEftCUznRgKesqhtnezqXksdMPySksALTaRaKovT4C+o/dWzZL9I/YsD8951M+1XqyJREUJ4lw0lMICYcd3MIfK7jejFJrFua2dDTcxeTQzsncHKVLxuN3DiOdnq3bXC0fxPHhvZWolsHUHliAxjldeTLTfpch2qeOki6NgTmrikU52eipoUs3Haybteca2bd8wqFBvZ9cHJ87WvOXanOARWC0cjufv8IxBWQ1HIgEUwu89ka+iSCJnF5dx9ON7ZF/H/p5ejSMVE7AVoNnMYMp4HE4Usb//H/6h/XLIgoZ2oHbS6YhJvsovqARuJahbSuHuqtXdXKEOvBC4q9v+3EhG+5ZZT1bdiE6V64Jz5GO0vJkmAhZKZ+dwc2gwj++KkCMVY+p4S3I8gKNjg7XO6nzGA1qWn69E= samuel@kauch01
-ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDxVza+GsT24iyQOXA2oq/G1jp+WIJANPwGkAVnGL5fUn+M1nuAYN08wddK3WgyUiqUZT3/5pZn4Z2UXgjEyWyb+vWq9fyPjbZByDfXbKf7YWRYildu47EZZgN6T1CEVZUd8NvIptX2IEZwT/D96zvAEgNNYfdLYrCS7xy77Ef08r+L4hUo4dDrsaCrGpR+PfMeP50q0oZGntUKw06xV8d22ydBuDPINccet5buFvnxLxMX0QB9oRx4V5qAZwvpozFkFRcq3Sv7Bl4NHJIpCHXjs27I/oIVELGQKuwjJxSxtlpovDSrhDN3kPvQTP7qqkBYrWjs9Zy2Y+HQ63EbU95XFH5HDUrd6Rhfr7UP1RWp2uOj7N2lg9Wp3ruhNwlQ7K5womSoVI+pVqCYtDpMVx/2S19dmefmHgrLUxSRx+pcyEiuNB9sDHsUkgXG9qUodwIgvLVfyMJenLM8C4KEy6C/AR0ii2v/bemAJ31Ci9LUwwNNyxcuoU5Fpc6Vl8yzxOs= root@localhost
 {{- else if eq $h "ftuw" }}
 # frank's rootless Tailscale hands tailnet connections to sshd from localhost.
 {{ $kauch | replace "from=\"" "from=\"127.0.0.1,::1," }}
