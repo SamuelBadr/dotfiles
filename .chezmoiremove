@@ -1,2 +1,4 @@
 .pi/web-search.json
 .pi/agent/extensions/prompt-budget.ts
+.ssh/shared.conf
+.config/herdr

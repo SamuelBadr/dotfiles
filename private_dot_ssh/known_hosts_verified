@@ -1,0 +1,19 @@
+# Host keys verified on 2026-12-04, used with StrictHostKeyChecking yes (see ~/.ssh/config):
+#   VSC: all 13 login nodes share one key; identical scans from kauch and hclm.
+#   MUSICA: each node's key matches its certificate from the ASC host CA
+#     (SHA256:gzX5PEfQAb/yqYzOPGxRLivEAy9TKP0OjUBD+b2Em/U, docs.asc.ac.at).
+#   GitHub: https://api.github.com/meta. kauch, frank: read from their
+#     /etc/ssh over authenticated connections (used from hclm only).
+# If a host changes its key, verify the new one the same way before replacing it.
+[vsc4.vsc.ac.at]:27 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINZOx9JnMAY8mcLZWf7vdx52KmPZl6rYeOkBgpT7AyZq
+[vsc5.vsc.ac.at]:27 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINZOx9JnMAY8mcLZWf7vdx52KmPZl6rYeOkBgpT7AyZq
+musica-193.170.79.22 ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBPnjiX9XRLO9FRazs69hvMCSnoWUbrUjSNRcWBFVCOfBAm9GhiP5LtI80X9pv/2la6iY7qpCeWMb6rxCCqFEx90=
+musica.lnz.asc.ac.at ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBDjicz6S5C7PQfmXF20/W8rJGppHXxpADoyO8iOHm7m8Cc6ryFA6E0UVhyLHcpK4yjcFMhctWrkN0Vrub9JZRfw=
+musica.lnz.asc.ac.at ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBGdbkISSsT4tKO838eZqVTYrFx1eeu5rn5uG0URMIqYcg25YVK1L0EYWl/Egs5XDLqIQDk5tItNxUmNGG+u83KY=
+musica.inn.asc.ac.at ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBKXpBtfH8EaIYAqlqEf2Ql762DmhfscYV+u7NSuJXcmUDr4P65V/Hb3C1XaVezeMTbdi4w/JkaCCa1INCzv0F54=
+musica.inn.asc.ac.at ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBCTsELIl1Jv8X+J2YP3xnwbPOOEiAvXvMDZfpmQNjOiy+SlTaN7yjfXpPNf96OK2UZpjpVb6ymNybNTgMNeIeJ0=
+github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl
+github.com ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBEmKSENjQEezOmxkZMy7opKgwFB9nkt5YRrYMjNuG5N87uRgg6CLrbo5wAdT/y6v0mKV0U2w0WZ2YB/++Tpockg=
+github.com ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCj7ndNxQowgcQnjshcLrqPEiiphnt+VTTvDP6mHBL9j1aNUkY4Ue1gvwnGLVlOhGeYrnZaMgRK6+PKCUXaDbC7qtbW8gIkhL7aGCsOr/C56SJMy/BCZfxd1nWzAOxSDPgVsmerOBYfNqltV9/hWCqBywINIR+5dIg6JTJ72pcEpEjcYgXkE2YEFXV1JHnsKgbLWNlhScqb2UmyRkQyytRLtL+38TGxkxCflmO+5Z8CSSNY7GidjMIZ7Q4zMjA2n1nGrlTDkzwDCsw+wqFPGQA179cnfGWOWRVruj16z6XyvxvjJwbz0wQZ75XK5tKSb7FNyeIEs4TT4jk+S4dhPeAUC5y+bDYirYgM4GC7uEnztnZyaVWQ7B381AK4Qdrwt51ZqExKbQpTUNn+EjqoTwvqNj4kqx5QUCI0ThS/YkOxJCXmPUWZbhjpCg56i+2aB6CmK2JGhn57K5mj0MNdBXA4/WnwH6XoPWJzK5Nyu2zB3nAZp+S5hpQs+p1vN1/wsjk=
+128.131.127.236 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILzagkYL9wM7Fw1lrrPX0BR/ECxng/YHqIBAdnQB7msV
+[128.131.126.112]:10492 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMtxXunU/GmonDBbKfvdoLdS48KYC48zXTSxkb7TYp+F

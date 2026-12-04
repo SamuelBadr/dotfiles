@@ -1,12 +1,34 @@
-# Shared by every machine. Only the macOS Keychain options and the backup host
-# are machine-specific.
+# One file for every machine; the macOS and hclm (hostname master) parts are
+# templated.
 {{- if eq .chezmoi.os "darwin" }}
 IgnoreUnknown UseKeychain
+
+# Post-quantum key exchange first: Apple's /etc/ssh/crypto.conf puts classical
+# ecdh-sha2-nistp256 first. macOS only: OpenSSH before 9.9 (hclm, VSC) rejects
+# mlkem768x25519 and would refuse the whole file.
+KexAlgorithms ^mlkem768x25519-sha256,sntrup761x25519-sha512@openssh.com
 
 Host *
 	AddKeysToAgent yes
 	UseKeychain yes
+
+# The Mac reaches these only via kauch: VSC accepts logins only from partner
+# networks (not eduroam; on the TU VPN or ASC WireGuard use `ssh -J none VSC5`),
+# and Linz and Innsbruck don't answer the Mac.
+Host VSC4 VSC5 VSC4B VSC5B MUSICA-LNZ MUSICA-INN
+	ProxyJump kauch
 {{- end }}
+{{- if eq .chezmoi.hostname "master" }}
+
+# Post-quantum key exchange first (OpenSSH 8.9 here: no mlkem768x25519 yet).
+KexAlgorithms ^sntrup761x25519-sha512@openssh.com
+{{- end }}
+
+# Host keys checked in advance (see the header of ~/.ssh/known_hosts_verified);
+# a changed key fails the connection instead of being accepted.
+Host VSC4 VSC5 VSC4B VSC5B MUSICA MUSICA-LNZ MUSICA-INN github.com
+	UserKnownHostsFile ~/.ssh/known_hosts_verified
+	StrictHostKeyChecking yes
 
 Host VSC4 VSC5 VSC4B VSC5B
 	Port 27
@@ -66,6 +88,13 @@ Match originalhost kauch,frank exec "test -S /run/user/$(id -u)/tailscale.sock"
 
 Host kauch frank
 	StrictHostKeyChecking accept-new
+{{- else }}
+
+# hclm's system ssh_config skips host-key checks (meant for the cluster's own
+# nodes), so check kauch and frank against the verified keys.
+Host kauch frank
+	UserKnownHostsFile ~/.ssh/known_hosts_verified
+	StrictHostKeyChecking yes
 {{- end }}
 
 Host kauch
@@ -84,7 +113,7 @@ Host hclm
 Host hclm-backup
 	User samuel
 	Hostname hclm.ifp.tuwien.ac.at
-	IdentityFile ~/.ssh/id_rsa
+	IdentityFile ~/.ssh/id_ed25519
 	IdentitiesOnly yes
 	BatchMode yes
 	StrictHostKeyChecking yes
