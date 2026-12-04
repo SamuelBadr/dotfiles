@@ -6,7 +6,7 @@ a stolen copy can't log in from anywhere else. On its own machine a key stays
 unpinned (cluster nodes, MPI). The Mac's key has a passphrase and roams.
 */ -}}
 {{- $mac := "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHbBND82HIFONXgwnh8ImSEtZjlabtqu7T6kDfPXuBfc samuel@mac" }}
-{{- $kauch := "from=\"128.131.127.236,100.75.241.107,fd7a:115c:a1e0::6a32:f16c\" ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDD3LEmvnCyyJi0end6+tTga2srWOJRDRfUu6QV1ATtz2NP6VysD3wuwqwLrpeTPP0dd2Ki4zavR1d9LHtNMtPGVWURtG9hNv0dJEftCUznRgKesqhtnezqXksdMPySksALTaRaKovT4C+o/dWzZL9I/YsD8951M+1XqyJREUJ4lw0lMICYcd3MIfK7jejFJrFua2dDTcxeTQzsncHKVLxuN3DiOdnq3bXC0fxPHhvZWolsHUHliAxjldeTLTfpch2qeOki6NgTmrikU52eipoUs3Haybteca2bd8wqFBvZ9cHJ87WvOXanOARWC0cjufv8IxBWQ1HIgEUwu89ka+iSCJnF5dx9ON7ZF/H/p5ejSMVE7AVoNnMYMp4HE4Usb//H/6h/XLIgoZ2oHbS6YhJvsovqARuJahbSuHuqtXdXKEOvBC4q9v+3EhG+5ZZT1bdiE6V64Jz5GO0vJkmAhZKZ+dwc2gwj++KkCMVY+p4S3I8gKNjg7XO6nzGA1qWn69E= samuel@kauch01" }}
+{{- $kauch := "from=\"128.131.127.236,100.75.241.107,fd7a:115c:a1e0::6a32:f16c\" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICMF0+bsDhk560DAxtGWP7npdGjFQJwisswHENm4fdCr samuel@kauch01" }}
 {{- $frank := "from=\"128.131.126.112,100.76.89.46,fd7a:115c:a1e0::dc32:592f\" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICxgPuspFqToWRDBNjEv4VEj5IrEyxjUEZbqax7SjPrt samuel@frank" }}
 {{- $hclm := "from=\"128.131.124.147\" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIATGur0Zr4U36EM4aJlw/b53IMBRIgEifLKxNM51o1gc samuel@hclm" }}
 {{- $u := .chezmoi.username }}
@@ -20,7 +20,7 @@ unpinned (cluster nodes, MPI). The Mac's key has a passphrase and roams.
 {{- else if eq $h "kauch01" }}
 {{ $frank }}
 {{ $hclm }}
-ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDD3LEmvnCyyJi0end6+tTga2srWOJRDRfUu6QV1ATtz2NP6VysD3wuwqwLrpeTPP0dd2Ki4zavR1d9LHtNMtPGVWURtG9hNv0dJEftCUznRgKesqhtnezqXksdMPySksALTaRaKovT4C+o/dWzZL9I/YsD8951M+1XqyJREUJ4lw0lMICYcd3MIfK7jejFJrFua2dDTcxeTQzsncHKVLxuN3DiOdnq3bXC0fxPHhvZWolsHUHliAxjldeTLTfpch2qeOki6NgTmrikU52eipoUs3Haybteca2bd8wqFBvZ9cHJ87WvOXanOARWC0cjufv8IxBWQ1HIgEUwu89ka+iSCJnF5dx9ON7ZF/H/p5ejSMVE7AVoNnMYMp4HE4Usb//H/6h/XLIgoZ2oHbS6YhJvsovqARuJahbSuHuqtXdXKEOvBC4q9v+3EhG+5ZZT1bdiE6V64Jz5GO0vJkmAhZKZ+dwc2gwj++KkCMVY+p4S3I8gKNjg7XO6nzGA1qWn69E= samuel@kauch01
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICMF0+bsDhk560DAxtGWP7npdGjFQJwisswHENm4fdCr samuel@kauch01
 {{- else if eq $h "ftuw" }}
 # frank's rootless Tailscale hands tailnet connections to sshd from localhost.
 {{ $kauch | replace "from=\"" "from=\"127.0.0.1,::1," }}
