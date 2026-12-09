@@ -2,8 +2,9 @@
 
 ## Suggestions for next step
 
-- End every reply where there is a real choice about how to proceed by calling the `ask_user_question` tool with those options, ranked by your recommendation (best first, labelled "(Recommended)"). Write the reply text first; the tool call comes last.
+- When there is a real choice about how to proceed, end the reply with an `**Options:**` list and put nothing after it: numbered, best first, each as `N. **Short label**: what it does and its trade-off.`
 - Each option is an alternative to the others, complete on its own, not a step in a plan: picking the second must not assume the first was done.
+- Ask clarifying questions the same way. I answer with the number, optionally with extra words.
 - When there is nothing to decide (a plain answer, a finished task with one obvious next step), end without options.
 
 ## Math

@@ -52,8 +52,7 @@
     "npm:pi-better-render",
     "git:github.com/johnlindquist/pi-emphasis",
     "npm:pi-cached-compaction",
-    "npm:pi-better",
-    "npm:@juicesharp/rpiv-ask-user-question"
+    "npm:pi-better"
   ],
   "skills": [
     "~/.llm-wiki/skills"
