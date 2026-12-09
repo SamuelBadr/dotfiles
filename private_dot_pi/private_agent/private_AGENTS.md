@@ -54,6 +54,12 @@ When you make screenshots, plots, PDFs, or Markdown/HTML reports for me to look 
 - Keep CSS, JS, and images referenced by Markdown or HTML as relative paths in the same folder; `peek` snapshots them, so later overwrites don't change earlier cards.
 - Never run `open` or `qlmanage -p` on preview files (they steal focus), and never leave a bare file path without pushing it via `peek`.
 
+## Research figures
+
+- Never make bar plots; show such values as dots or lines.
+- Every research figure goes, as a PDF, into the flat folder `~/figures/all/` (PDFs only), named `YYYY-MM-DD_<topic>_<descriptive-name>.pdf`: the date it was made, a short topic, and a name that says what it shows and at which parameters (`2026-12-09_bippus2026_chi-tau0-16x16-pdga-vs-qmc-U2-U3-U4.pdf`, not `fig2.pdf`). The working copy, data and other formats stay in the topic folder `~/figures/<date>-<topic>/`.
+- A new version of a figure replaces its file in `~/figures/all/` and keeps its name, with the date it was first made; list each copied file with its source in `~/figures/all_sources.tsv`.
+
 ## Rex
 
 - Name the Rex session and your tab after the task, without being asked, as part of the first request that identifies the work. Rename both when the task changes; keep labels that still fit, including ones I set. Labels: two to four lowercase words joined by hyphens, naming the task or project (`fix-login-redirect`). Outside Rex the command does nothing:
