@@ -38,13 +38,15 @@ notes() { { grep -h '^versions:' "$@"; grep -h '^up: skipped' "$@"; } | sed 's/^
 # settings.json. So first overwrite each file changed on both sides whose apply
 # removes no line, i.e. loses nothing local; the rest still fail the apply.
 # A removed line that comes back with a trailing comma (appending to a JSON
-# list) does not count as removed. Neither do pi's changelog markers
-# (lastChangelogVersion, extensionChangelogVersions), which pi bumps on every
-# machine after updates: reverting one only shows that changelog again. Where
+# list) does not count as removed. Neither do pi's markers (lastChangelogVersion, extensionChangelogVersions,
+# one-time *IntroShown flags), which pi bumps on every machine after updates:
+# reverting one only shows that changelog or intro again. Where
 # chezmoi autoPushes (the workstation), a file differing only in markers is
-# re-added instead, so the newer markers reach every machine and stop bouncing.
+# re-added instead, so the newer markers reach every machine and stop bouncing
+# A closing bracket line counts as a marker: it gains or loses its comma when
+# a marker is the last key.
 apply_dotfiles() {
-  local f diff push= marker='lastChangelogVersion"|scope.":'
+  local f diff push= marker='lastChangelogVersion"|scope.":|IntroShown":|^[-+][[:space:]]*[]}],?$'
   grep -qE '^\s*autoPush\s*=\s*true' ~/.config/chezmoi/chezmoi.toml 2>/dev/null && push=1
   while IFS= read -r f; do
     diff=$(chezmoi diff "$f")
@@ -65,10 +67,11 @@ if [ "${1:-}" = --all ]; then
   # updates, so capture the status and fold it into the exit code afterwards.
   # The leading newline matters: chezmoi's prompt writes no trailing newline, so
   # without it this notice lands mid-line and notes() (grep '^up: skipped') drops it.
+  # Rebase, like the local chezmoi update, and push: an autoPush that failed
+  # leaves a local commit that would otherwise block every later pull.
   remote_cmd="$(declare -f apply_dotfiles)"'
-chezmoi git -- pull -q --ff-only
 apply_rc=0
-apply_dotfiles || { printf "\nup: skipped chezmoi apply, see chezmoi diff\n"; apply_rc=1; }
+{ chezmoi update --apply=false && chezmoi git -- push -q && apply_dotfiles; } || { printf "\nup: skipped chezmoi apply, see chezmoi diff\n"; apply_rc=1; }
 ~/bin/up; rc=$?
 [ "$apply_rc" = 1 ] && [ "$rc" = 0 ] && rc=1
 exit "$rc"'
