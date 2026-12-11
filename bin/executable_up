@@ -77,7 +77,7 @@ apply_rc=0
 exit "$rc"'
   # Local dotfiles first, so what they push (re-added pi markers) reaches the remotes' pull.
   apply_rc=0
-  { chezmoi update --apply=false && apply_dotfiles; } || {
+  { chezmoi update --apply=false && chezmoi git -- push -q && apply_dotfiles; } || {
     printf '\nup: skipped chezmoi apply, see chezmoi diff\n' | tee "$logs/local.notes"
     apply_rc=1
   }
