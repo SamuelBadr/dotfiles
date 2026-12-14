@@ -35,7 +35,19 @@ if ! $acquired; then
 fi
 trap 'rmdir "$lock"' EXIT
 
+# journal pages are append-only: merge them with ~/bin/wiki-merge-journal (see .gitattributes)
+git config merge.journal.name "append-only journal pages"
+git config merge.journal.driver '"$HOME/bin/wiki-merge-journal" %O %A %B'
+
 if ! output=$("$HOME/bin/git-sync" -n -s 2>&1); then
   echo "$output" >&2
+  # a rebase left in progress would block every later sync (git-sync only works on a branch):
+  # abort it so local work keeps being committed, and retry the rebase on the next run
+  git_dir=$(git rev-parse --git-dir)
+  if [ -d "$git_dir/rebase-merge" ] || [ -d "$git_dir/rebase-apply" ]; then
+    conflicts=$(git diff --name-only --diff-filter=U | paste -s -d ' ' -)
+    git rebase --abort
+    echo "wiki-sync: conflict with origin in ${conflicts:-unknown files}; rebase aborted, local commits kept. Resolve: cd $repo && git pull --rebase" >&2
+  fi
   exit 1
 fi

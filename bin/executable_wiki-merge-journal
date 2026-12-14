@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Git merge driver for the research wiki's journal pages (append-only, one bullet per finding).
+# Set up by ~/bin/wiki-sync as merge.journal.driver; called as: wiki-merge-journal BASE OURS THEIRS.
+# Both machines created the page (empty base): keep OURS (frontmatter, heading, entries) and
+# append THEIRS' entries, i.e. everything below its "# " heading. Both edited an existing page:
+# keep both sides' lines (union). Writes the result to OURS; exit 0 means resolved.
+# shortcut: union keeps both versions of a line both sides changed (e.g. two different "updated:"
+# dates in the frontmatter); fine for append-only pages, use a real 3-way merge if pages get edited.
+set -euo pipefail
+base=$1 ours=$2 theirs=$3
+
+if [ -s "$base" ]; then
+  exec git merge-file --union "$ours" "$base" "$theirs"
+fi
+
+# make sure OURS ends with a newline before appending
+[ -z "$(tail -c 1 "$ours")" ] || echo >> "$ours"
+# THEIRS without frontmatter and heading, leading blank lines dropped; all of it if it has no heading
+awk '
+  body && !started && /^[[:space:]]*$/ { next }
+  body { started = 1; print; next }
+  /^# / { body = 1; next }
+  { pre = pre $0 "\n" }
+  END { if (!body) printf "%s", pre }
+' "$theirs" >> "$ours"
