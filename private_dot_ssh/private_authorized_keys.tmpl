@@ -15,7 +15,10 @@ unpinned (cluster nodes, MPI). The Mac's key has a passphrase and roams.
 {{- if ne .chezmoi.os "darwin" }}
 {{ $mac }}
 {{- end }}
-{{- if eq .chezmoi.os "darwin" }}
+{{- if and (eq .chezmoi.os "darwin") (eq $h "MacBookPro") }}
+# The MacBook Pro is an always-on server on the shelf: the Mac logs in over the tailnet.
+{{ $mac }}
+{{- else if eq .chezmoi.os "darwin" }}
 # Nothing: the Mac accepts no SSH logins (Remote Login is off).
 {{- else if eq $h "kauch01" }}
 {{ $frank }}
