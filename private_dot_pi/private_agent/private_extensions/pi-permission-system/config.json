@@ -1,0 +1,107 @@
+{
+  "$schema": "https://raw.githubusercontent.com/gotgenes/pi-packages/main/packages/pi-permission-system/schemas/permissions.schema.json",
+  // Prompt-injection hardening (2026-12-20). Default stays permissive; rules target
+  // secrets, persistence surfaces and outbound/remote actions. Last matching rule wins.
+  "permission": {
+    "*": "allow",
+    "external_directory": "allow",
+    "skill": "allow",
+
+    // Secrets: no tool, bash command or MCP call may read or write these.
+    "path": {
+      "*": "allow",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "*.env.example": "allow",
+      "*.env.template": "allow",
+      "~/.ssh/id_*": "deny",
+      "~/.ssh/id_*.pub": "allow",
+      "~/.config/gh/*": "deny",
+      "~/.pi/agent/auth.json": "deny",
+      "~/.pi/agent/mcp-auth.json": "deny",
+      "~/.atuin/data/*": "deny",
+      "~/Library/Keychains/*": "deny",
+      "~/Library/Cookies/*": "deny",
+      "~/Library/Application Support/Google/Chrome/*": "deny",
+      "~/Library/Application Support/Chromium/*": "deny",
+      "~/Library/Application Support/Firefox/*": "deny"
+    },
+
+    // Persistence surfaces: anything here runs or is obeyed in later sessions.
+    "path_write": {
+      "*": "allow",
+      "~/.pi/agent/extensions/*": "ask",
+      "~/.pi/agent/settings.json": "ask",
+      "~/.pi/agent/AGENTS.md": "ask",
+      "~/.pi/agent/mcp.json": "ask",
+      "~/.pi/agent/models.json": "ask",
+      "~/.pi/agent/trust.json": "ask",
+      "~/.pi/agent/web-search.json": "ask",
+      "~/.agents/*": "ask",
+      "~/.llm-wiki/skills/*": "ask",
+      "~/bin/*": "ask",
+      "~/.zshrc": "ask",
+      "~/.zshenv": "ask",
+      "~/.zprofile": "ask",
+      "~/.bashrc": "ask",
+      "~/.bash_profile": "ask",
+      "~/.gitconfig": "ask",
+      "~/.ssh/*": "ask",
+      "~/.claude/*": "ask",
+      "~/Library/LaunchAgents/*": "ask",
+      "*/.git/hooks/*": "ask",
+      "*/.git/config": "ask"
+    },
+
+    // Outbound and remote actions. ssh/rsync stay allowed for the cluster workflow.
+    "bash": {
+      "*": "allow",
+      "curl *": "ask",
+      "wget *": "ask",
+      "nc *": "ask",
+      "ncat *": "ask",
+      "socat *": "ask",
+      "telnet *": "ask",
+      "git push *": "ask",
+      "gh *": "ask",
+      "gh run view *": "allow",
+      "gh run list *": "allow",
+      "gh run watch *": "allow",
+      "gh pr view *": "allow",
+      "gh pr list *": "allow",
+      "gh pr checks *": "allow",
+      "gh pr diff *": "allow",
+      "gh pr status *": "allow",
+      "gh issue view *": "allow",
+      "gh issue list *": "allow",
+      "gh repo view *": "allow",
+      "gh search *": "allow",
+      "gh auth status *": "allow",
+      "rex *": "ask",
+      "rex session rename *": "allow",
+      "rex window rename *": "allow",
+      "rex block inspect *": "allow",
+      "rex whoami *": "allow",
+      "rex hosts *": "allow",
+      "rex skill show *": "allow",
+      "security *": "ask",
+      "atuin *": "ask",
+      "osascript *": "ask",
+      "crontab *": "ask",
+      "launchctl *": "ask",
+      "pi install *": "ask",
+      "pi update *": "ask",
+      "pi remove *": "ask",
+      "pi config *": "ask"
+    },
+
+    // MCP: atuin output/threads can carry secrets and replayed web text; superlogical is public Discord text.
+    "mcp": {
+      "*": "allow",
+      "atuin": "ask",
+      "atuin:atuin_history": "allow",
+      "atuin:atuin_threads_list": "allow",
+      "superlogical": "ask"
+    }
+  }
+}
