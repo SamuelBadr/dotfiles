@@ -96,7 +96,13 @@
     "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
     "{\"source\":\"npm:pi-tool-duration\",\"scope\":\"user\"}": "0.6.10",
     "{\"source\":\"npm:pi-cached-compaction\",\"scope\":\"user\"}": "0.2.0",
-    "{\"source\":\"npm:pi-better\",\"scope\":\"user\"}": "0.2.0"
+    "{\"source\":\"npm:pi-better\",\"scope\":\"user\"}": "0.2.0",
+    "{\"source\":\"npm:pi-web-access@0.49.0\",\"scope\":\"user\"}": "0.49.0",
+    "{\"source\":\"npm:pi-subagents@0.90.0\",\"scope\":\"user\"}": "0.90.0",
+    "{\"source\":\"npm:pi-tool-duration@0.6.10\",\"scope\":\"user\"}": "0.6.10",
+    "{\"source\":\"npm:pi-cached-compaction@0.2.0\",\"scope\":\"user\"}": "0.2.0",
+    "{\"source\":\"npm:pi-better@0.2.0\",\"scope\":\"user\"}": "0.2.0",
+    "{\"source\":\"npm:@gotgenes/pi-permission-system@54.1.0\",\"scope\":\"user\"}": "54.1.0"
   },
   "radiusIntroShown": true
 }
