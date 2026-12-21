@@ -1,15 +1,15 @@
 {
-  "defaultModel": "claude-opus-5-5",
+  "defaultModel": "claude-opus-5-6",
   "defaultProvider": "claude-bridge",
   "defaultThinkingLevel": "high",
   "enabledModels": [
-    "claude-bridge/claude-opus-5-5",
+    "claude-bridge/claude-opus-5-6",
     "aqueduct/glm-5.3-744b-experimental",
     "aqueduct/deepseek-v4-vision-exp-284b",
     "claude-bridge/claude-fable-5-2"
   ],
   "modelThinkingLevels": {
-    "claude-bridge/claude-opus-5-5": "high",
+    "claude-bridge/claude-opus-5-6": "high",
     "claude-bridge/claude-sonnet-5-5": "high",
     "claude-bridge/claude-fable-5-1": "high",
     "aqueduct/deepseek-v4-vision-exp-284b": "max",
@@ -66,7 +66,7 @@
       },
       "worker": {
         "inheritGlobalContext": true,
-        "model": "claude-bridge/claude-opus-5-5:high"
+        "model": "claude-bridge/claude-opus-5-6:high"
       },
       "scout": {
         "inheritGlobalContext": true,
@@ -74,16 +74,16 @@
       },
       "oracle": {
         "inheritGlobalContext": true,
-        "model": "claude-bridge/claude-opus-5-5:xhigh"
+        "model": "claude-bridge/claude-opus-5-6:xhigh"
       },
       "reviewer": {
-        "model": "claude-bridge/claude-opus-5-5:high"
+        "model": "claude-bridge/claude-opus-5-6:high"
       },
       "researcher": {
-        "model": "claude-bridge/claude-opus-5-5:medium"
+        "model": "claude-bridge/claude-opus-5-6:medium"
       },
       "evidence-auditor": {
-        "model": "claude-bridge/claude-opus-5-5:high"
+        "model": "claude-bridge/claude-opus-5-6:high"
       }
     }
   },
