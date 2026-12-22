@@ -52,8 +52,7 @@
     "npm:pi-better-render@0.6.1",
     "git:github.com/johnlindquist/pi-emphasis@f884b736c489944ee778ab951c7f78580f137b02",
     "npm:pi-cached-compaction@0.2.0",
-    "npm:pi-better@0.2.0",
-    "npm:@gotgenes/pi-permission-system@54.1.0"
+    "npm:pi-better@0.2.0"
   ],
   "skills": [
     "~/.llm-wiki/skills"
@@ -87,7 +86,7 @@
       }
     }
   },
-  "lastChangelogVersion": "1.10.0",
+  "lastChangelogVersion": "1.11.0",
   "deviceId": "5661b36f-050a-4575-be0c-6da0a5508989",
   "theme": "system",
   "hideThinkingBlock": true,
@@ -101,8 +100,7 @@
     "{\"source\":\"npm:pi-subagents@0.90.0\",\"scope\":\"user\"}": "0.90.0",
     "{\"source\":\"npm:pi-tool-duration@0.6.10\",\"scope\":\"user\"}": "0.6.10",
     "{\"source\":\"npm:pi-cached-compaction@0.2.0\",\"scope\":\"user\"}": "0.2.0",
-    "{\"source\":\"npm:pi-better@0.2.0\",\"scope\":\"user\"}": "0.2.0",
-    "{\"source\":\"npm:@gotgenes/pi-permission-system@54.1.0\",\"scope\":\"user\"}": "54.1.0"
+    "{\"source\":\"npm:pi-better@0.2.0\",\"scope\":\"user\"}": "0.2.0"
   },
   "radiusIntroShown": true
 }
